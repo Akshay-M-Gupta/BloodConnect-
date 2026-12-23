@@ -2,6 +2,7 @@ node_modules/
 dist/
 server/dist/
 client/dist/
+.env
 .env.local
 coverage/
 *.tsbuildinfo

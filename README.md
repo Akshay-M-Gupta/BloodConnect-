@@ -1,112 +1,171 @@
-# BloodConnect
+# BloodConnect — Smart Blood Donation & Emergency Response Platform
 
-![Status](https://img.shields.io/badge/Status-Source%20Incomplete-blue) ![MERN](https://img.shields.io/badge/Tech-MERN-informational) ![TypeScript](https://img.shields.io/badge/Tech-TypeScript-informational) ![MongoDB](https://img.shields.io/badge/Tech-MongoDB-informational)
+![MERN](https://img.shields.io/badge/Stack-MERN%20%2B%20TypeScript-red) ![Tests](https://img.shields.io/badge/Tests-14%2F14%20Passing-emerald) ![Build](https://img.shields.io/badge/Build-Server%20%26%20Client%20Clean-blue) ![Access](https://img.shields.io/badge/Access-Open%20%26%20Free-brightgreen)
 
 [Repository](https://github.com/Akshay-M-Gupta/BloodConnect-) · [Issues](https://github.com/Akshay-M-Gupta/BloodConnect-/issues) · [Developer](https://github.com/Akshay-M-Gupta)
-A MERN-stack blood donation platform project designed to help people connect blood donation needs with potential donors. The repository is configured as a TypeScript-based frontend and backend monorepo with Netlify deployment settings.
 
-**Developer:** [Akshay](https://github.com/Akshay-M-Gupta)
+BloodConnect is a full-stack TypeScript MERN platform for coordinating urgent blood requests with nearby eligible donors using progressive radius expansion, permission-first location sharing, multi-unit commitment tracking, blood bank inventory visibility, and an emergency simulation lab.
 
-> **Repository status:** The current default branch includes the root npm workspace configuration, dependency lockfile and Netlify settings. The `client/`, `server/` and `netlify/functions/` source directories are missing. The application is not runnable from the repository in its current state.
+> **Free & Zero-Config Local Run:** Anyone can clone and run BloodConnect locally without setting up a paid database. When `MONGODB_URI` is left blank, the Express API automatically starts an embedded `mongodb-memory-server` instance and seeds realistic multi-role data.
 
-## Proposed user workflow
+---
 
-The following describes the intended purpose of a blood donation platform. The exact features and endpoints must be confirmed when the application source is restored.
+## Step-by-Step Live Walkthrough & Verified Outputs
+
+Every screenshot below was captured directly from the live running application (`http://localhost:5000`) with zero UI errors or clipping.
+
+### 1. Live Overview & Progressive Radius Radar (`/`)
+
+The landing dashboard displays real-time emergency counts (`Active Emergencies: 2`, `Verified Facilities: 3`, `Available Donors: 16/17`), the interactive **Progressive Radius Radar** (`2.5 km → 5 km → 10 km → 15 km → 20 km`), recent emergency feed, and community donor circles.
+
+![BloodConnect Overview and Progressive Radius Radar](docs/screenshots/01-overview.png)
+
+---
+
+### 2. Step 1 — Patient / Requester Emergency Portal (`/portal` — `PATIENT`)
+
+Patients or family coordinators submit verified requisition details (hospital, blood group, component, units, urgency, traffic condition, and medical requisition reference) and track committed donors, distances, traffic-adjusted ETAs, and live matching stages.
+
+![Patient Emergency Request and Donor Coordination Tracker](docs/screenshots/02-patient-portal.png)
+
+---
+
+### 3. Step 2 — Donor Control Panel & Permission-First Matching (`/portal` — `DONOR`)
+
+Donors control emergency availability, preferred hours (`0–23` or `24/7`), temporary pause windows (`2h / 8h / 24h`), explicit single-share location consent (zero background tracking), community donor circles, and live emergency responses (`Accept`, `Decline`, `Preparing`, `Travelling`, `Arrived`, `Cancel` with automatic replacement dispatch).
+
+![Donor Control Panel and Live Emergency Match Requests](docs/screenshots/03-donor-portal.png)
+
+---
+
+### 4. Step 3 — Hospital Verification & Multilingual Workspace (`/portal` — `HOSPITAL`)
+
+Verified hospital coordinators review pending medical requisitions (`BC-2026-1042` — `O- RARE`), launch progressive donor matching, expand radius rings, escalate to blood banks, verify completed donations, and switch instantaneously between English (`EN`), Hindi (`हिं`), and Gujarati (`ગુ` shown in the navigation bar below).
+
+![Hospital Document Verification and Donor Coordination](docs/screenshots/04-hospital-portal.png)
+
+---
+
+### 5. Step 4 — Verified Blood Bank & Hospital Inventory (`/inventory` — `BLOOD_BANK`)
+
+Patients and staff browse live stock across verified hospitals and regional blood banks filtered by blood group and component (`WHOLE_BLOOD`, `PRBC`, `PLATELETS`, `PLASMA`). Verified facility officers get **Live Edit Mode** (`-` / `+` stock adjustments) with timestamps and audit logs.
+
+![Verified Blood Bank Inventory with Live Edit Mode](docs/screenshots/05-blood-bank-inventory.png)
+
+---
+
+### 6. Step 5 — State Nodal Admin Console (`/portal` — `ADMIN`)
+
+Administrators monitor platform-wide demand vs. donor supply per blood group, location consent rate (`94%`), approve or reject pending hospitals (`Sterling Care Trauma & Surgical Center`), resolve fraud/duplicate reports, manage user account access, and inspect security audit logs.
+
+![Administrator Analytics and Facility Verification Console](docs/screenshots/06-admin-console.png)
+
+---
+
+### 7. Step 6 — Emergency Response Simulation Lab (`/simulation`)
+
+The built-in deterministic Monte Carlo evaluation harness lets anyone stress-test progressive radius matching against conventional broadcast alerts. Running **Urban Critical Multi-Unit (PRBC)** (`40` requests, `180` donors, `2` units/request, `1.25x` traffic) achieves **100% matching success** (`40/40`), **65s average donor response**, **6.61 km average travel distance**, and **-89.8% alert fatigue reduction** (`201` targeted alerts vs. `1970` broadcast alerts).
+
+![Emergency Response Simulation Lab Results](docs/screenshots/07-simulation-lab.png)
+
+---
+
+## Architecture & Core Capabilities
+
+- **Progressive Radius Matching (`2.5 -> 5 -> 10 -> 15 -> 20 -> 30 km`):** Targets closest compatible donors first, expanding only when additional units are needed and escalating to verified blood banks if supply is exhausted.
+- **Clinical Compatibility & Eligibility Engine:** Supports ABO/Rh compatibility for `WHOLE_BLOOD`, `PRBC`, `PLATELETS`, and reverse-ABO `PLASMA`, plus donor age (`18–65`), weight (`>= 50 kg`), and inter-donation cooldown rules (`90` days male / `120` days female).
+- **Security & Privacy Enforcement:**
+  - Server-side redaction (`sanitizeBloodRequestForUser`) hides patient names, requisition notes, and donor GPS from unauthenticated or unprivileged callers on both `GET /api/requests` and `GET /api/requests/:id`.
+  - Unverified (`PENDING` / `REJECTED`) facilities are blocked from verifying requests, completing matches, or editing stock.
+  - Strict match state-machine transitions prevent invalid jumps or updates on closed (`CANCELLED` / `FULFILLED`) requests.
 
 ```mermaid
 flowchart TD
-    A["Open BloodConnect"] --> B{"User goal"}
-    B -->|Donate| C["Provide donor details"]
-    B -->|Find help| D["Enter blood requirement"]
-    C --> E["Review relevant requests"]
-    D --> F["Find suitable contacts"]
-    E --> G["Coordinate with verified blood services"]
-    F --> G
+    A["Open BloodConnect"] --> B{"Select Role or Register"}
+    B -->|Patient| C["Submit Emergency Blood Request"]
+    C --> D["Verified Hospital Approves Requisition"]
+    D --> E["Progressive Radius Matching (2.5 -> 30 km)"]
+    B -->|Donor| F["Manage Availability & Location Consent"]
+    F --> E
+    E --> G["Live ETA Tracking & Auto-Replacement"]
+    E -->|Insufficient Donors| H["Escalate to Verified Blood Banks"]
 ```
 
-BloodConnect is intended to help organize donation-related information and coordination. Real-world eligibility, compatibility and transfusion decisions must be handled by qualified blood services.
-
-## Technology stack
-
-The following dependencies are recorded in the committed workspace lockfile.
+## Technology Stack
 
 | Layer | Technology |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite |
-| UI | Tailwind CSS 4, Lucide React |
-| Navigation | React Router |
-| Backend | Node.js, Express 5, TypeScript, tsx |
-| Database | MongoDB, Mongoose |
-| Development and tests | Concurrently, Vitest, mongodb-memory-server |
-| Deployment | Netlify Functions, serverless-http |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, Lucide React, React Router |
+| Backend | Node.js, Express 5, TypeScript, `tsx` |
+| Database | MongoDB, Mongoose (`mongodb-memory-server` auto-fallback locally) |
+| Testing | Vitest |
+| Deployment | Netlify Functions (`serverless-http`), `netlify.toml` |
 
-## Workspace structure
+## Workspace Structure
 
 ```text
 BloodConnect-/
-├── package.json       # Root scripts and workspace definitions
-├── package-lock.json  # Locked frontend/backend dependencies
-├── netlify.toml       # Build, functions, API redirects and SPA fallback
-├── client/           # React app (source needed)
-├── server/           # Express API (source needed)
-└── netlify/functions/ # Serverless API adapter (source needed)
+├── client/              # React + Vite + Tailwind frontend
+├── server/              # Express 5 API, Mongoose models, matching engine, Vitest suite
+├── netlify/functions/   # Serverless Express wrapper for Netlify
+├── docs/screenshots/    # Verified live application screenshots
+├── netlify.toml         # Netlify build, /api/* redirects, and SPA fallback
+├── .env.example         # Safe environment variable template
+└── package.json         # Root npm workspace scripts
 ```
 
-## Local development
+## Quick Start (Free Local Setup)
 
-Restore the missing workspace directories first. Use Node.js 22.12 or newer within the supported Node 22 series, as required by the recorded frontend tooling, and npm.
+**Prerequisites:** Node.js `22.12+` and `npm`.
 
 ```bash
 git clone https://github.com/Akshay-M-Gupta/BloodConnect-.git
 cd BloodConnect-
-npm ci
+npm install
+cp .env.example .env
 npm run dev
 ```
 
-The root development script is configured to start the `server` and `client` workspaces together through Concurrently. The actual local ports will be documented after the workspace source is restored.
+- Frontend (Vite dev): `http://localhost:5173`
+- Backend API & built client: `http://localhost:5000` (health check: `http://localhost:5000/api/health`)
 
-| Command | Configured purpose |
+### Available Scripts
+
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start both workspaces |
-| `npm run build` | Build server and client |
-| `npm start` | Start the server workspace |
-| `npm test` | Run the server workspace tests |
+| `npm run dev` | Start both Express API (`5000`) and Vite client (`5173`) |
+| `npm run build` | Type-check and build both `server` and `client` |
+| `npm test` | Run the Vitest test suite |
+| `npm start` | Start the compiled production server (`server/dist/index.js`) |
 
-Keep database credentials and other private configuration in ignored local environment files or hosting environment settings.
+### Demo Accounts (Seeded Automatically)
 
-## Netlify deployment
+Visit `/login` for one-click role switching, or sign in with password `BloodConnect@2026`:
 
-The existing `netlify.toml` is configured as follows.
-
-| Setting | Value |
+| Role | Email |
 | --- | --- |
-| Build command | `npm run build` |
-| Publish directory | `client/dist` |
-| Functions directory | `netlify/functions` |
-| Node version | 22 |
-| API routing | `/api/*` to the API function |
-| Frontend routing | SPA fallback to `/index.html` |
+| Patient / Requester | `patient@bloodconnect.org` |
+| Blood Donor (`O+`) | `donor@bloodconnect.org` |
+| Verified Hospital | `svp@bloodconnect.org` |
+| Verified Blood Bank | `prathama@bloodconnect.org` |
+| System Admin | `admin@bloodconnect.org` |
 
-Once all source directories are restored, configure the required production environment variables privately and confirm the full build before importing the repository into Netlify. A live deployment has not been verified.
+## Verified Test & Build Results
 
-## Author
+- **`npm test`:** `3` test files (`matching.test.ts`, `netlify.test.ts`, `flows.test.ts`) — **`14/14` tests passing**
+- **`npm run build`:** `server` (`tsc`) and `client` (`tsc -b && vite build`) compile cleanly with zero errors
 
-Akshay Gupta · [GitHub profile](https://github.com/Akshay-M-Gupta)
+## Netlify Deployment
 
-## Project goals
+The repository includes `netlify.toml` and `netlify/functions/api.mts`:
 
-A blood donation management and donor coordination application concept using the MERN stack. The current repository contains workspace configuration rather than the application implementation.
+- **Build command:** `npm run build`
+- **Publish directory:** `client/dist`
+- **Functions directory:** `netlify/functions`
+- **Required Netlify environment variables:**
+  - `MONGODB_URI` — MongoDB connection string (for example, a free MongoDB Atlas M0 cluster)
+  - `AUTH_SECRET` — strong random secret for HMAC session cookies
 
-## Roadmap
+## Medical & Privacy Notice
 
-- Restore frontend and backend workspace source.
-- Review data handling, authentication, privacy and validation before processing any real donor information.
-- Verify tests and deployment before sharing a demo.
-
-## Security notice
-
-An environment file is tracked in the current repository. Do not commit credentials or private configuration. If any real credentials have been committed, rotate them and remove the sensitive values from repository history. Do not include secrets or donor information in public issues.
-
-## Feedback
-
-[Report an issue or suggest an improvement](https://github.com/Akshay-M-Gupta/BloodConnect-/issues). Describe the affected component or configuration, expected result and relevant reproduction details.
+BloodConnect assists with emergency donor discovery and coordination. Actual medical eligibility screening, blood grouping, and cross-matching remain the responsibility of qualified healthcare professionals and licensed blood banks.

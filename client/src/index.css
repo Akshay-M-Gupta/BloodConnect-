@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f8fafc;
+  --surface: #ffffff;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --crimson: #dc2626;
+  --crimson-dark: #991b1b;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Noto Sans Gujarati", "Noto Sans Devanagari", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
