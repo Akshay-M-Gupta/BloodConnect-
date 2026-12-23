@@ -159,34 +159,35 @@ export function SimulationPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-8">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
       <div>
-        <div className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-3 py-1 text-xs font-bold text-white">
-          <FlaskConical className="h-3.5 w-3.5 text-sky-400" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          <FlaskConical className="h-3.5 w-3.5" />
           System Evaluation Harness
         </div>
-        <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">
+        <h1 className="font-display mt-3 text-2xl sm:text-3xl font-extrabold text-foreground">
           {dict.simulationTitle}
         </h1>
-        <p className="mt-1 text-sm text-slate-600 max-w-3xl">{dict.simulationSubtitle}</p>
+        <p className="mt-1.5 text-sm text-muted-foreground max-w-3xl">
+          {dict.simulationSubtitle}
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <form
-          onSubmit={runSimulation}
-          className="lg:col-span-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4 h-fit"
-        >
+        <form onSubmit={runSimulation} className="lg:col-span-4 bc-card p-5 space-y-4 h-fit">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              Quick Scenario Presets
-            </p>
+            <p className="bc-eyebrow mb-2">Quick Scenario Presets</p>
             <div className="flex flex-wrap gap-1.5">
               {PRESETS.map((p) => (
                 <button
                   key={p.label}
                   type="button"
                   onClick={() => applyPreset(p)}
-                  className="rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200"
+                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition ${
+                    scenarioName === p.scenarioName
+                      ? "border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
+                      : "border-border bg-surface-muted/60 text-muted-foreground hover:text-foreground"
+                  }`}
                 >
                   {p.label}
                 </button>
@@ -195,21 +196,21 @@ export function SimulationPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
+            <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
               Scenario Name
             </label>
             <input
               type="text"
               value={scenarioName}
               onChange={(e) => setScenarioName(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="bc-input"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">
-                Emergency Requests
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                Requests
               </label>
               <input
                 type="number"
@@ -217,12 +218,12 @@ export function SimulationPage() {
                 max={100}
                 value={requestCount}
                 onChange={(e) => setRequestCount(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">
-                Donor Pool Size
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                Donor Pool
               </label>
               <input
                 type="number"
@@ -230,15 +231,15 @@ export function SimulationPage() {
                 max={500}
                 value={donorPoolSize}
                 onChange={(e) => setDonorPoolSize(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">
-                Units / Request
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                Units / Req
               </label>
               <input
                 type="number"
@@ -246,12 +247,12 @@ export function SimulationPage() {
                 max={5}
                 value={unitsPerRequest}
                 onChange={(e) => setUnitsPerRequest(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">
-                Traffic Multiplier
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                Traffic Mult
               </label>
               <input
                 type="number"
@@ -260,20 +261,20 @@ export function SimulationPage() {
                 max={2.5}
                 value={trafficMultiplier}
                 onChange={(e) => setTrafficMultiplier(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">
-                Target Blood Group
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                Blood Group
               </label>
               <select
                 value={targetBloodGroup}
                 onChange={(e) => setTargetBloodGroup(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               >
                 <option value="MIXED">Mixed Realistic</option>
                 {ALL_BLOOD_GROUPS.map((bg) => (
@@ -284,13 +285,13 @@ export function SimulationPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                 Component
               </label>
               <select
                 value={component}
                 onChange={(e) => setComponent(e.target.value as BloodComponentCode)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               >
                 {ALL_COMPONENTS.map((c) => (
                   <option key={c} value={c}>
@@ -303,9 +304,11 @@ export function SimulationPage() {
 
           <div className="space-y-2.5 pt-1">
             <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-600">
+              <div className="flex justify-between text-xs font-semibold text-muted-foreground">
                 <span>Donor Acceptance Rate</span>
-                <span>{Math.round(donorAcceptanceRate * 100)}%</span>
+                <span className="font-mono text-foreground">
+                  {Math.round(donorAcceptanceRate * 100)}%
+                </span>
               </div>
               <input
                 type="range"
@@ -314,14 +317,16 @@ export function SimulationPage() {
                 step={0.05}
                 value={donorAcceptanceRate}
                 onChange={(e) => setDonorAcceptanceRate(Number(e.target.value))}
-                className="w-full accent-red-600"
+                className="w-full accent-indigo-600"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-600">
-                <span>Post-Accept Cancellation Rate</span>
-                <span>{Math.round(donorCancellationRate * 100)}%</span>
+              <div className="flex justify-between text-xs font-semibold text-muted-foreground">
+                <span>Post-Accept Cancellation</span>
+                <span className="font-mono text-foreground">
+                  {Math.round(donorCancellationRate * 100)}%
+                </span>
               </div>
               <input
                 type="range"
@@ -330,14 +335,16 @@ export function SimulationPage() {
                 step={0.02}
                 value={donorCancellationRate}
                 onChange={(e) => setDonorCancellationRate(Number(e.target.value))}
-                className="w-full accent-red-600"
+                className="w-full accent-indigo-600"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-semibold text-slate-600">
-                <span>Location Permission Opt-In</span>
-                <span>{Math.round(locationPermissionRate * 100)}%</span>
+              <div className="flex justify-between text-xs font-semibold text-muted-foreground">
+                <span>Location Consent Opt-In</span>
+                <span className="font-mono text-foreground">
+                  {Math.round(locationPermissionRate * 100)}%
+                </span>
               </div>
               <input
                 type="range"
@@ -346,7 +353,7 @@ export function SimulationPage() {
                 step={0.05}
                 value={locationPermissionRate}
                 onChange={(e) => setLocationPermissionRate(Number(e.target.value))}
-                className="w-full accent-red-600"
+                className="w-full accent-indigo-600"
               />
             </div>
           </div>
@@ -354,7 +361,7 @@ export function SimulationPage() {
           <button
             type="submit"
             disabled={running}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 py-3 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-60"
+            className="w-full h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 text-sm font-semibold text-white shadow-sm shadow-indigo-500/25 hover:bg-indigo-500 disabled:opacity-60"
           >
             <Play className="h-4 w-4" />
             {running ? "Running Simulation..." : "Execute Emergency Simulation"}
@@ -363,94 +370,95 @@ export function SimulationPage() {
 
         <div className="lg:col-span-8 space-y-6">
           {error && (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800">
+            <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs font-semibold text-rose-700 dark:text-rose-300">
               {error}
             </div>
           )}
+
           {activeMetrics ? (
             <>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                <div className="bc-card p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                     Matching Success Rate
                   </div>
-                  <p className="mt-1.5 text-2xl font-extrabold text-emerald-600">
+                  <p className="font-display mt-1.5 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
                     {activeMetrics.successfulMatchingRatePct}%
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-muted-foreground">
                     {activeMetrics.fulfilledRequests}/{activeMetrics.totalRequests} requests met
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                    <Clock className="h-4 w-4 text-sky-600" />
+                <div className="bc-card p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                    <Clock className="h-4 w-4 text-sky-500" />
                     Avg Donor Response
                   </div>
-                  <p className="mt-1.5 text-2xl font-extrabold text-slate-900">
+                  <p className="font-display mt-1.5 text-2xl font-extrabold text-foreground">
                     {activeMetrics.donorResponseTimeAvgSec}s
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-muted-foreground">
                     Commitments in {activeMetrics.timeToObtainCommitmentsAvgSec}s avg
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                    <Navigation className="h-4 w-4 text-indigo-600" />
+                <div className="bc-card p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                    <Navigation className="h-4 w-4 text-indigo-500" />
                     Avg Travel Distance
                   </div>
-                  <p className="mt-1.5 text-2xl font-extrabold text-slate-900">
+                  <p className="font-display mt-1.5 text-2xl font-extrabold text-foreground">
                     {activeMetrics.avgDonorTravelDistanceKm} km
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-muted-foreground">
                     Traffic-adjusted ETA ~{activeMetrics.avgDonorEtaMinutes} min
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                    <Gauge className="h-4 w-4 text-teal-600" />
+                <div className="bc-card p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                    <Gauge className="h-4 w-4 text-teal-500" />
                     Notification Delivery
                   </div>
-                  <p className="mt-1.5 text-2xl font-extrabold text-slate-900">
+                  <p className="font-display mt-1.5 text-2xl font-extrabold text-foreground">
                     {activeMetrics.notificationDeliveryRatePct}%
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-muted-foreground">
                     {activeMetrics.totalNotificationsSent} total alerts sent
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                    <BellOff className="h-4 w-4 text-amber-600" />
+                <div className="bc-card p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                    <BellOff className="h-4 w-4 text-amber-500" />
                     Alert Fatigue Reduction
                   </div>
-                  <p className="mt-1.5 text-2xl font-extrabold text-amber-600">
+                  <p className="font-display mt-1.5 text-2xl font-extrabold text-amber-600 dark:text-amber-400">
                     -{activeMetrics.notificationReductionPct}%
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-muted-foreground">
                     vs {activeMetrics.conventionalBroadcastNotifications} broadcast alerts
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                    <AlertTriangle className="h-4 w-4 text-rose-600" />
+                <div className="bc-card p-4">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                    <AlertTriangle className="h-4 w-4 text-rose-500" />
                     Blood Bank Escalations
                   </div>
-                  <p className="mt-1.5 text-2xl font-extrabold text-rose-600">
+                  <p className="font-display mt-1.5 text-2xl font-extrabold text-rose-600 dark:text-rose-400">
                     {activeMetrics.escalationRatePct}%
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-muted-foreground">
                     {activeMetrics.escalatedRequests} escalated requests
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-                <h2 className="text-base font-bold text-slate-900 mb-3">
+              <div className="bc-card p-5">
+                <h2 className="font-display text-base font-bold text-foreground mb-3">
                   Progressive Radius Resolution Funnel ({activeMetrics.scenarioName})
                 </h2>
                 <div className="space-y-2.5">
@@ -461,18 +469,18 @@ export function SimulationPage() {
                     );
                     return (
                       <div key={st.stage} className="grid grid-cols-12 items-center gap-3 text-xs">
-                        <span className="col-span-3 font-bold text-slate-700">
+                        <span className="col-span-3 font-mono font-semibold text-foreground">
                           Ring {st.stage + 1} (≤ {st.radiusKm} km)
                         </span>
-                        <div className="col-span-6 h-3 rounded-full bg-slate-100 overflow-hidden">
+                        <div className="col-span-6 h-2.5 rounded-full bg-surface-muted overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-red-600"
+                            className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-sky-500"
                             style={{
                               width: `${Math.max(pct, st.requestsResolvedAtStage > 0 ? 4 : 0)}%`,
                             }}
                           />
                         </div>
-                        <span className="col-span-3 text-right text-slate-600 font-medium">
+                        <span className="col-span-3 text-right font-mono text-muted-foreground">
                           {st.requestsResolvedAtStage} resolved • {st.notificationsSentAtStage} alerts
                         </span>
                       </div>
@@ -481,14 +489,14 @@ export function SimulationPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-                <h2 className="text-base font-bold text-slate-900 mb-3">
+              <div className="bc-card p-5">
+                <h2 className="font-display text-base font-bold text-foreground mb-3">
                   Sample Simulated Request Traces (First 12)
                 </h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-slate-200 text-slate-500 uppercase">
+                      <tr className="border-b border-border font-mono text-[11px] text-muted-foreground uppercase">
                         <th className="py-2 pr-3">#</th>
                         <th className="py-2 pr-3">Blood Group</th>
                         <th className="py-2 pr-3">Committed</th>
@@ -499,31 +507,31 @@ export function SimulationPage() {
                         <th className="py-2">Outcome</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-border/70">
                       {activeMetrics.traces.slice(0, 12).map((t) => (
-                        <tr key={t.index}>
-                          <td className="py-2 pr-3 font-mono text-slate-500">#{t.index}</td>
-                          <td className="py-2 pr-3 font-bold">
+                        <tr key={t.index} className="hover:bg-surface-muted/40">
+                          <td className="py-2 pr-3 font-mono text-muted-foreground">#{t.index}</td>
+                          <td className="py-2 pr-3 font-mono font-bold text-foreground">
                             {formatBloodGroup(t.bloodGroup)}
                           </td>
-                          <td className="py-2 pr-3">
+                          <td className="py-2 pr-3 font-mono">
                             {t.unitsCommitted}/{t.unitsRequired}
                           </td>
-                          <td className="py-2 pr-3">{t.finalRadiusKm} km</td>
-                          <td className="py-2 pr-3">{t.notificationsSent}</td>
-                          <td className="py-2 pr-3">
+                          <td className="py-2 pr-3 font-mono">{t.finalRadiusKm} km</td>
+                          <td className="py-2 pr-3 font-mono">{t.notificationsSent}</td>
+                          <td className="py-2 pr-3 font-mono">
                             {t.avgDistanceKm > 0
                               ? `${t.avgDistanceKm} km (${t.avgEtaMinutes}m)`
                               : "—"}
                           </td>
-                          <td className="py-2 pr-3">{t.cancellationsReplaced}</td>
+                          <td className="py-2 pr-3 font-mono">{t.cancellationsReplaced}</td>
                           <td className="py-2">
                             {t.escalated ? (
-                              <span className="rounded bg-rose-100 px-2 py-0.5 font-bold text-rose-800">
+                              <span className="rounded bg-rose-500/15 px-2 py-0.5 font-mono font-bold text-rose-700 dark:text-rose-300">
                                 ESCALATED
                               </span>
                             ) : (
-                              <span className="rounded bg-emerald-100 px-2 py-0.5 font-bold text-emerald-800">
+                              <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono font-bold text-emerald-700 dark:text-emerald-300">
                                 FULFILLED ({t.timeToCommitSec}s)
                               </span>
                             )}
@@ -536,14 +544,12 @@ export function SimulationPage() {
               </div>
             </>
           ) : (
-            <p className="text-sm text-slate-500">Loading simulation runs...</p>
+            <p className="text-sm text-muted-foreground">Loading simulation runs...</p>
           )}
 
           {runs.length > 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-              <p className="text-xs font-bold uppercase text-slate-500 mb-2">
-                Saved Evaluation Runs
-              </p>
+            <div className="bc-card p-4">
+              <p className="bc-eyebrow mb-2.5">Saved Evaluation Runs</p>
               <div className="flex flex-wrap gap-2">
                 {runs.map((r) => (
                   <button
@@ -555,8 +561,8 @@ export function SimulationPage() {
                     }}
                     className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                       activeRunId === r.id
-                        ? "border-red-500 bg-red-50 text-red-800"
-                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                        ? "border-indigo-500/50 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300"
+                        : "border-border bg-surface-muted/50 text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     {r.scenarioName} ({r.metrics.successfulMatchingRatePct}%)

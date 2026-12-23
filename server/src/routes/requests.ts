@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { Router } from "express";
 import mongoose from "mongoose";
 import {
@@ -102,7 +103,18 @@ router.post("/", async (req, res) => {
       (user.role === "HOSPITAL" || user.role === "BLOOD_BANK" || user.role === "ADMIN") &&
       (user.role === "ADMIN" || facObj?.verificationStatus === "VERIFIED");
 
-    const requestCode = `BC-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    let requestCode = "";
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const candidate = `BC-2026-${crypto.randomInt(100000, 1000000)}`;
+      const exists = await BloodRequestModel.exists({ requestCode: candidate });
+      if (!exists) {
+        requestCode = candidate;
+        break;
+      }
+    }
+    if (!requestCode) {
+      requestCode = `BC-2026-${Date.now().toString(36).toUpperCase()}`;
+    }
     const rare = isRareBloodGroup(bloodGroup);
 
     const created = await BloodRequestModel.create({

@@ -9,10 +9,10 @@ export function BloodGroupBadge({ group }: { group: string }) {
   const rare = isRareBloodGroup(group as BloodGroupCode);
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold tracking-wide ${
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-xs font-bold tracking-wide ring-1 ${
         rare
-          ? "bg-purple-100 text-purple-800 ring-1 ring-purple-300"
-          : "bg-red-100 text-red-800 ring-1 ring-red-300"
+          ? "bg-indigo-500/12 text-indigo-700 ring-indigo-500/30 dark:text-indigo-300"
+          : "bg-rose-500/12 text-rose-700 ring-rose-500/30 dark:text-rose-300"
       }`}
     >
       {label}
@@ -22,22 +22,31 @@ export function BloodGroupBadge({ group }: { group: string }) {
 }
 
 const REQUEST_STATUS_STYLES: Record<string, string> = {
-  PENDING_VERIFICATION: "bg-amber-100 text-amber-800 ring-amber-300",
-  SEARCHING_DONORS: "bg-sky-100 text-sky-800 ring-sky-300",
-  PARTIALLY_FULFILLED: "bg-indigo-100 text-indigo-800 ring-indigo-300",
-  AWAITING_ADDITIONAL_DONORS: "bg-orange-100 text-orange-800 ring-orange-300",
-  IN_PROGRESS: "bg-blue-100 text-blue-800 ring-blue-300",
-  FULFILLED: "bg-emerald-100 text-emerald-800 ring-emerald-300",
-  ESCALATED: "bg-rose-100 text-rose-900 ring-rose-400",
-  CANCELLED: "bg-slate-100 text-slate-600 ring-slate-300",
+  PENDING_VERIFICATION:
+    "bg-amber-500/12 text-amber-800 ring-amber-500/30 dark:text-amber-300",
+  SEARCHING_DONORS:
+    "bg-sky-500/12 text-sky-800 ring-sky-500/30 dark:text-sky-300",
+  PARTIALLY_FULFILLED:
+    "bg-indigo-500/12 text-indigo-700 ring-indigo-500/30 dark:text-indigo-300",
+  AWAITING_ADDITIONAL_DONORS:
+    "bg-orange-500/12 text-orange-800 ring-orange-500/30 dark:text-orange-300",
+  IN_PROGRESS:
+    "bg-blue-500/12 text-blue-800 ring-blue-500/30 dark:text-blue-300",
+  FULFILLED:
+    "bg-emerald-500/12 text-emerald-700 ring-emerald-500/30 dark:text-emerald-300",
+  ESCALATED:
+    "bg-rose-500/15 text-rose-800 ring-rose-500/40 dark:text-rose-300",
+  CANCELLED:
+    "bg-surface-muted text-muted-foreground ring-border",
 };
 
 export function RequestStatusBadge({ status }: { status: string }) {
   const cls =
-    REQUEST_STATUS_STYLES[status] ?? "bg-slate-100 text-slate-700 ring-slate-300";
+    REQUEST_STATUS_STYLES[status] ??
+    "bg-surface-muted text-muted-foreground ring-border";
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${cls}`}
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-semibold ring-1 ${cls}`}
     >
       {status.replace(/_/g, " ")}
     </span>
@@ -45,23 +54,23 @@ export function RequestStatusBadge({ status }: { status: string }) {
 }
 
 const MATCH_STATUS_STYLES: Record<string, string> = {
-  NOTIFIED: "bg-amber-100 text-amber-800",
-  ACCEPTED: "bg-sky-100 text-sky-800",
-  PREPARING: "bg-indigo-100 text-indigo-800",
-  TRAVELLING: "bg-blue-100 text-blue-800",
-  ARRIVED: "bg-teal-100 text-teal-800",
-  COMPLETED: "bg-emerald-100 text-emerald-800",
-  DECLINED: "bg-slate-100 text-slate-600",
-  SKIPPED_LOCATION_DENIED: "bg-zinc-100 text-zinc-600",
-  TIMED_OUT: "bg-orange-100 text-orange-800",
-  CANCELLED: "bg-rose-100 text-rose-700",
+  NOTIFIED: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+  ACCEPTED: "bg-sky-500/15 text-sky-800 dark:text-sky-300",
+  PREPARING: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300",
+  TRAVELLING: "bg-blue-500/15 text-blue-800 dark:text-blue-300",
+  ARRIVED: "bg-teal-500/15 text-teal-800 dark:text-teal-300",
+  COMPLETED: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+  DECLINED: "bg-surface-muted text-muted-foreground",
+  SKIPPED_LOCATION_DENIED: "bg-surface-muted text-muted-foreground",
+  TIMED_OUT: "bg-orange-500/15 text-orange-800 dark:text-orange-300",
+  CANCELLED: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
 };
 
 export function MatchStatusBadge({ status }: { status: string }) {
-  const cls = MATCH_STATUS_STYLES[status] ?? "bg-slate-100 text-slate-700";
+  const cls = MATCH_STATUS_STYLES[status] ?? "bg-surface-muted text-muted-foreground";
   return (
     <span
-      className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold ${cls}`}
+      className={`inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold ${cls}`}
     >
       {status.replace(/_/g, " ")}
     </span>
@@ -71,13 +80,13 @@ export function MatchStatusBadge({ status }: { status: string }) {
 export function UrgencyBadge({ urgency }: { urgency: string }) {
   const cls =
     urgency === "CRITICAL"
-      ? "bg-red-600 text-white"
+      ? "bg-rose-600 text-white shadow-2xs shadow-rose-500/25"
       : urgency === "HIGH"
-        ? "bg-orange-500 text-white"
+        ? "bg-amber-500 text-white"
         : "bg-slate-600 text-white";
   return (
     <span
-      className={`inline-flex items-center rounded px-2 py-0.5 text-[11px] font-bold uppercase ${cls}`}
+      className={`inline-flex items-center rounded-md px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${cls}`}
     >
       {urgency}
     </span>

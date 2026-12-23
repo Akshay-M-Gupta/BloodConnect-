@@ -64,7 +64,7 @@ interface BloodRequestItem {
       area: string;
       reliabilityScore: number;
       user: { id: string; name: string };
-    };
+    } | null;
   }>;
 }
 
@@ -200,8 +200,8 @@ export function PatientPortal() {
   return (
     <div className="space-y-6">
       {user && !user.mobileVerified && (
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="text-xs text-amber-950">
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="text-xs text-amber-900 dark:text-amber-200">
             <strong>Mobile Verification Recommended:</strong> Verify your mobile number to strengthen emergency authenticity.
           </div>
           <div className="flex items-center gap-2">
@@ -209,12 +209,12 @@ export function PatientPortal() {
               type="text"
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
-              className="w-24 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-xs font-mono"
+              className="w-24 rounded-lg border border-amber-500/30 bg-surface px-2.5 py-1 font-mono text-xs text-foreground"
             />
             <button
               type="button"
               onClick={handleVerifyMobile}
-              className="rounded-lg bg-amber-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-800"
+              className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-500"
             >
               Verify OTP
             </button>
@@ -223,32 +223,31 @@ export function PatientPortal() {
       )}
 
       {feedback && (
-        <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs font-semibold text-sky-900">
+        <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-3 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
           {feedback}
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <form
-          onSubmit={handleCreateRequest}
-          className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-3.5 h-fit"
-        >
-          <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <PlusCircle className="h-5 w-5 text-red-600" />
-            <h2 className="text-base font-bold text-slate-900">
+        <form onSubmit={handleCreateRequest} className="lg:col-span-5 bc-card p-5 space-y-3.5 h-fit">
+          <div className="flex items-center gap-2.5 border-b border-border pb-3">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+              <PlusCircle className="h-4.5 w-4.5" />
+            </span>
+            <h2 className="font-display text-base font-bold text-foreground">
               Create Emergency Blood Request
             </h2>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
+            <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
               Hospital / Facility Location
             </label>
             <select
               required
               value={facilityId}
               onChange={(e) => setFacilityId(e.target.value)}
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="bc-input"
             >
               {facilities.map((f) => (
                 <option key={f.id} value={f.id}>
@@ -260,7 +259,7 @@ export function PatientPortal() {
 
           <div className="grid grid-cols-3 gap-3">
             <div className="col-span-2">
-              <label className="block text-xs font-bold text-slate-600 mb-1">
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                 Patient Name
               </label>
               <input
@@ -269,31 +268,33 @@ export function PatientPortal() {
                 value={patientName}
                 onChange={(e) => setPatientName(e.target.value)}
                 placeholder="e.g., Sureshbhai Patel"
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Age</label>
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                Age
+              </label>
               <input
                 type="number"
                 min={1}
                 max={110}
                 value={patientAge}
                 onChange={(e) => setPatientAge(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                 Blood Group
               </label>
               <select
                 value={bloodGroup}
                 onChange={(e) => setBloodGroup(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm"
+                className="bc-input"
               >
                 {ALL_BLOOD_GROUPS.map((bg) => (
                   <option key={bg} value={bg}>
@@ -303,13 +304,13 @@ export function PatientPortal() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                 Component
               </label>
               <select
                 value={component}
                 onChange={(e) => setComponent(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-sm"
+                className="bc-input"
               >
                 {ALL_COMPONENTS.map((c) => (
                   <option key={c} value={c}>
@@ -319,25 +320,29 @@ export function PatientPortal() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Units</label>
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                Units
+              </label>
               <input
                 type="number"
                 min={1}
                 max={10}
                 value={unitsRequired}
                 onChange={(e) => setUnitsRequired(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Urgency</label>
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
+                Urgency
+              </label>
               <select
                 value={urgency}
                 onChange={(e) => setUrgency(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               >
                 <option value="CRITICAL">CRITICAL (Immediate)</option>
                 <option value="HIGH">HIGH (Within 2 hrs)</option>
@@ -345,13 +350,13 @@ export function PatientPortal() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">
+              <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
                 Traffic Condition
               </label>
               <select
                 value={trafficMultiplier}
                 onChange={(e) => setTrafficMultiplier(Number(e.target.value))}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="bc-input"
               >
                 <option value={1.0}>Clear Roads (1.0x)</option>
                 <option value={1.25}>Moderate Traffic (1.25x)</option>
@@ -361,7 +366,7 @@ export function PatientPortal() {
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
+            <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
               Doctor / Requisition Note
             </label>
             <textarea
@@ -370,21 +375,21 @@ export function PatientPortal() {
               value={medicalDocNote}
               onChange={(e) => setMedicalDocNote(e.target.value)}
               placeholder="Ward / ICU bed #, attending doctor name, requisition ID..."
-              className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="bc-input"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-600 mb-1">
+            <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-1">
               Supporting Document Reference
             </label>
             <div className="flex items-center gap-2">
-              <FileText className="h-4 w-4 text-slate-400" />
+              <FileText className="h-4 w-4 text-muted-foreground shrink-0" />
               <input
                 type="text"
                 value={medicalDocRef}
                 onChange={(e) => setMedicalDocRef(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-mono"
+                className="bc-input font-mono text-xs"
               />
             </div>
           </div>
@@ -392,14 +397,14 @@ export function PatientPortal() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-red-600 py-2.5 text-sm font-bold text-white hover:bg-red-700 disabled:opacity-60"
+            className="w-full h-11 rounded-xl bg-indigo-600 text-sm font-semibold text-white shadow-sm shadow-indigo-500/25 hover:bg-indigo-500 disabled:opacity-60"
           >
             {submitting ? "Submitting..." : "Submit Emergency Blood Request"}
           </button>
 
           <Link
             to="/inventory"
-            className="block text-center text-xs font-semibold text-slate-600 hover:text-red-600"
+            className="block text-center text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
           >
             Check Blood Bank Stock Availability →
           </Link>
@@ -408,13 +413,13 @@ export function PatientPortal() {
         <div className="lg:col-span-7 space-y-5">
           {activeReq && (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-              <div className="md:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="md:col-span-7 bc-card p-5 space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <span className="font-mono text-xs font-bold text-slate-500">
+                    <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
                       {activeReq.requestCode}
                     </span>
-                    <h3 className="text-base font-bold text-slate-900">
+                    <h3 className="font-display text-base font-bold text-foreground mt-0.5">
                       {activeReq.patientName} • {activeReq.facility?.name}
                     </h3>
                   </div>
@@ -426,34 +431,34 @@ export function PatientPortal() {
 
                 <div className="flex flex-wrap items-center gap-2">
                   <RequestStatusBadge status={activeReq.status} />
-                  <span className="text-xs font-semibold text-slate-600">
+                  <span className="font-mono text-xs font-semibold text-muted-foreground">
                     Committed: {activeReq.unitsCommitted}/{activeReq.unitsRequired} units
                   </span>
-                  <span className="text-xs font-semibold text-slate-600">
+                  <span className="font-mono text-xs font-semibold text-muted-foreground">
                     • Radius: {activeReq.currentRadiusKm} km (Stage{" "}
                     {activeReq.currentRadiusStage + 1})
                   </span>
                 </div>
 
                 {activeReq.duplicateWarning && (
-                  <div className="rounded-lg bg-amber-50 border border-amber-200 p-2.5 text-xs text-amber-900 flex items-center gap-2">
-                    <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0" />
+                  <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-800 dark:text-amber-300 flex items-center gap-2">
+                    <AlertTriangle className="h-4 w-4 shrink-0" />
                     Duplicate request check triggered: similar recent request exists at this hospital.
                   </div>
                 )}
 
                 {activeReq.escalationReason && (
-                  <div className="rounded-lg bg-rose-50 border border-rose-200 p-2.5 text-xs text-rose-900">
+                  <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-800 dark:text-rose-300">
                     <strong>Escalated:</strong> {activeReq.escalationReason}
                   </div>
                 )}
 
                 <div>
-                  <p className="text-xs font-bold uppercase text-slate-500 mb-2">
+                  <p className="bc-eyebrow mb-2">
                     Coordinated Donors ({activeReq.matches.length})
                   </p>
                   {activeReq.matches.length === 0 ? (
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-muted-foreground">
                       Awaiting hospital verification or matching round dispatch.
                     </p>
                   ) : (
@@ -461,18 +466,18 @@ export function PatientPortal() {
                       {activeReq.matches.map((m) => (
                         <div
                           key={m.id}
-                          className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-2.5 text-xs"
+                          className="flex items-center justify-between rounded-xl border border-border bg-surface-muted/45 p-2.5 text-xs"
                         >
                           <div>
-                            <p className="font-bold text-slate-800">
+                            <p className="font-bold text-foreground">
                               {m.donor?.user?.name ?? "Matched Donor"}{" "}
                               {m.donor?.bloodGroup && (
-                                <span className="text-slate-500 font-normal">
+                                <span className="font-mono text-muted-foreground font-normal">
                                   ({formatBloodGroup(m.donor.bloodGroup as never)})
                                 </span>
                               )}
                             </p>
-                            <p className="text-slate-500">
+                            <p className="font-mono text-[11px] text-muted-foreground">
                               {m.distanceKm > 0
                                 ? `${m.distanceKm} km • ETA ${m.estimatedMinutes}m • Score ${m.matchScore}`
                                 : "Location consent skipped"}
@@ -487,7 +492,7 @@ export function PatientPortal() {
 
                 {activeReq.status !== "CANCELLED" &&
                   activeReq.status !== "FULFILLED" && (
-                    <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                    <div className="flex flex-wrap gap-2 pt-2 border-t border-border">
                       {activeReq.status !== "PENDING_VERIFICATION" && (
                         <button
                           type="button"
@@ -495,7 +500,7 @@ export function PatientPortal() {
                           onClick={() =>
                             void handleRequestAction(activeReq.id, "EXPAND_RADIUS")
                           }
-                          className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800 disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm shadow-indigo-500/20 hover:bg-indigo-500 disabled:opacity-60"
                         >
                           <Expand className="h-3.5 w-3.5" />
                           Expand Search Radius
@@ -505,7 +510,7 @@ export function PatientPortal() {
                         type="button"
                         disabled={actionBusy}
                         onClick={() => void handleRequestAction(activeReq.id, "ESCALATE")}
-                        className="inline-flex items-center gap-1 rounded-lg bg-rose-100 px-3 py-1.5 text-xs font-bold text-rose-800 hover:bg-rose-200 disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 disabled:opacity-60"
                       >
                         <ShieldAlert className="h-3.5 w-3.5" />
                         Escalate to Blood Bank
@@ -514,7 +519,7 @@ export function PatientPortal() {
                         type="button"
                         disabled={actionBusy}
                         onClick={() => void handleRequestAction(activeReq.id, "CANCEL")}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-muted disabled:opacity-60"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         Cancel
@@ -537,8 +542,8 @@ export function PatientPortal() {
             </div>
           )}
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-            <h3 className="text-sm font-bold text-slate-900 mb-3">
+          <div className="bc-card p-4">
+            <h3 className="font-display text-sm font-bold text-foreground mb-3">
               All Emergency Requests ({requests.length})
             </h3>
             <div className="space-y-2">
@@ -549,21 +554,21 @@ export function PatientPortal() {
                   onClick={() => setSelectedReqId(r.id)}
                   className={`w-full text-left rounded-xl border p-3 transition flex flex-wrap items-center justify-between gap-2 ${
                     activeReq?.id === r.id
-                      ? "border-red-400 bg-red-50/40"
-                      : "border-slate-200 hover:bg-slate-50"
+                      ? "border-indigo-500/50 bg-indigo-500/10"
+                      : "border-border bg-surface-muted/35 hover:border-indigo-500/30"
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-slate-500">
+                    <span className="font-mono text-xs font-bold text-muted-foreground">
                       {r.requestCode}
                     </span>
                     <BloodGroupBadge group={r.bloodGroup} />
-                    <span className="text-xs font-bold text-slate-800">
+                    <span className="text-xs font-bold text-foreground">
                       {r.patientName}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-slate-600">
+                    <span className="font-mono text-xs text-muted-foreground">
                       {r.unitsCommitted}/{r.unitsRequired} units
                     </span>
                     <RequestStatusBadge status={r.status} />

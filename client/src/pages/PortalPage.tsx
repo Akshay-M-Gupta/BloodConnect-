@@ -11,7 +11,7 @@ export function PortalPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 text-sm text-slate-500">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 text-sm text-muted-foreground">
         Loading your role portal...
       </div>
     );
@@ -19,19 +19,19 @@ export function PortalPage() {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-16 text-center space-y-4">
-        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+      <div className="mx-auto max-w-xl px-4 py-20 text-center space-y-4">
+        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
           <ShieldCheck className="h-6 w-6" />
         </div>
-        <h1 className="text-2xl font-extrabold text-slate-900">
+        <h1 className="font-display text-2xl font-extrabold text-foreground">
           Role-Based Portal Access
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-muted-foreground">
           Sign in or select one of the instant evaluation roles (Patient, Donor, Hospital, Blood Bank, or Admin) to manage emergencies.
         </p>
         <Link
           to="/login"
-          className="inline-flex items-center rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-red-700"
+          className="inline-flex h-11 items-center rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/25 hover:bg-indigo-500"
         >
           Go to Sign In / Role Switcher
         </Link>
@@ -51,19 +51,17 @@ export function PortalPage() {
             : dict.roleAdmin;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-red-600">
-            {roleTitle} Workspace
-          </span>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <span className="bc-eyebrow">{roleTitle} Workspace</span>
+          <h1 className="font-display mt-1 text-2xl sm:text-3xl font-extrabold text-foreground">
             Welcome, {user.name}
           </h1>
         </div>
         <Link
           to="/login"
-          className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+          className="inline-flex h-9 items-center rounded-xl border border-border bg-surface px-3.5 text-xs font-semibold text-foreground hover:border-indigo-500/40"
         >
           Switch Evaluation Role
         </Link>

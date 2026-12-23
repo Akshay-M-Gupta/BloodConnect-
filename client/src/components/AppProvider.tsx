@@ -39,13 +39,17 @@ export interface NotificationItem {
   createdAt: string;
 }
 
+export type ThemeMode = "light" | "dark";
+
 interface AppContextValue {
   user: SessionUser | null;
   notifications: NotificationItem[];
   loading: boolean;
   language: LanguageCode;
+  theme: ThemeMode;
   dict: ReturnType<typeof getDictionary>;
   setLanguage: (lang: LanguageCode) => Promise<void>;
+  toggleTheme: () => void;
   refreshSession: () => Promise<void>;
   logout: () => Promise<void>;
 }
@@ -57,6 +61,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [language, setLanguageState] = useState<LanguageCode>("en");
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    if (typeof window !== "undefined") {
+      const saved = window.localStorage.getItem("bc_theme");
+      if (saved === "dark" || saved === "light") return saved;
+    }
+    return "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("bc_theme", theme);
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  }, []);
 
   const refreshSession = useCallback(async () => {
     try {
@@ -117,8 +137,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         notifications,
         loading,
         language,
+        theme,
         dict: getDictionary(language),
         setLanguage,
+        toggleTheme,
         refreshSession,
         logout,
       }}

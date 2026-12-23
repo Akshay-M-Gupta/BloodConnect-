@@ -93,48 +93,56 @@ export function AdminPortal() {
   };
 
   if (!data) {
-    return <p className="text-sm text-slate-500">Loading administrator console...</p>;
+    return <p className="text-sm text-muted-foreground">Loading administrator console...</p>;
   }
 
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900">
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
           {feedback}
         </div>
       )}
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p className="text-xs font-medium text-slate-500">Total Requests</p>
-          <p className="mt-1 text-2xl font-extrabold text-slate-900">
+        <div className="bc-card p-4">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Total Requests
+          </p>
+          <p className="font-display mt-1 text-2xl font-extrabold text-foreground">
             {data.analytics.totalRequests}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p className="text-xs font-medium text-slate-500">Fulfilled Requests</p>
-          <p className="mt-1 text-2xl font-extrabold text-emerald-600">
+        <div className="bc-card p-4">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Fulfilled Requests
+          </p>
+          <p className="font-display mt-1 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">
             {data.analytics.fulfilledCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p className="text-xs font-medium text-slate-500">Escalated Requests</p>
-          <p className="mt-1 text-2xl font-extrabold text-rose-600">
+        <div className="bc-card p-4">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Escalated Requests
+          </p>
+          <p className="font-display mt-1 text-2xl font-extrabold text-rose-600 dark:text-rose-400">
             {data.analytics.escalatedCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
-          <p className="text-xs font-medium text-slate-500">Location Consent Rate</p>
-          <p className="mt-1 text-2xl font-extrabold text-sky-600">
+        <div className="bc-card p-4">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            Location Consent Rate
+          </p>
+          <p className="font-display mt-1 text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
             {data.analytics.permissionConsentRatePct}%
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
-            <BarChart3 className="h-4 w-4 text-red-600" />
+        <div className="bc-card p-5">
+          <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2 mb-3">
+            <BarChart3 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
             Blood Group Demand vs Available Donor Supply
           </h3>
           <div className="space-y-2.5 text-xs">
@@ -146,24 +154,24 @@ export function AdminPortal() {
               const supply = data.analytics.donorSupplyByGroup[bg] ?? 0;
               return (
                 <div key={bg} className="grid grid-cols-12 items-center gap-2">
-                  <span className="col-span-2 font-bold">
+                  <span className="col-span-2 font-mono font-bold text-foreground">
                     {formatBloodGroup(bg as BloodGroupCode)}
                   </span>
                   <div className="col-span-7 flex flex-col gap-1">
-                    <div className="h-2 rounded bg-red-100 overflow-hidden">
+                    <div className="h-2 rounded-full bg-rose-500/15 overflow-hidden">
                       <div
-                        className="h-full bg-red-600"
+                        className="h-full rounded-full bg-rose-500"
                         style={{ width: `${Math.min(100, demand * 15)}%` }}
                       />
                     </div>
-                    <div className="h-2 rounded bg-emerald-100 overflow-hidden">
+                    <div className="h-2 rounded-full bg-emerald-500/15 overflow-hidden">
                       <div
-                        className="h-full bg-emerald-600"
+                        className="h-full rounded-full bg-emerald-500"
                         style={{ width: `${Math.min(100, supply * 15)}%` }}
                       />
                     </div>
                   </div>
-                  <span className="col-span-3 text-right text-slate-600">
+                  <span className="col-span-3 text-right font-mono text-muted-foreground">
                     Req {demand}u / {supply} donors
                   </span>
                 </div>
@@ -172,31 +180,31 @@ export function AdminPortal() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
-            <Building2 className="h-4 w-4 text-sky-600" />
-            Hospital & Blood Bank Verification Queue
+        <div className="bc-card p-5">
+          <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2 mb-3">
+            <Building2 className="h-4 w-4 text-sky-500" />
+            Hospital &amp; Blood Bank Verification Queue
           </h3>
           <div className="space-y-2.5 max-h-64 overflow-y-auto">
             {data.facilities.map((f) => (
               <div
                 key={f.id}
-                className="rounded-xl border border-slate-200 p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+                className="rounded-xl border border-border bg-surface-muted/40 p-3 flex flex-wrap items-center justify-between gap-2 text-xs"
               >
                 <div>
-                  <p className="font-bold text-slate-900">{f.name}</p>
-                  <p className="text-slate-500">
+                  <p className="font-bold text-foreground">{f.name}</p>
+                  <p className="font-mono text-[11px] text-muted-foreground">
                     {f.facilityType} • Reg: {f.registrationNumber} • {f.city}
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span
-                    className={`rounded-full px-2 py-0.5 font-bold ${
+                    className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold ${
                       f.verificationStatus === "VERIFIED"
-                        ? "bg-emerald-100 text-emerald-800"
+                        ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                         : f.verificationStatus === "REJECTED"
-                          ? "bg-rose-100 text-rose-800"
-                          : "bg-amber-100 text-amber-800"
+                          ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                          : "bg-amber-500/15 text-amber-800 dark:text-amber-300"
                     }`}
                   >
                     {f.verificationStatus}
@@ -204,13 +212,14 @@ export function AdminPortal() {
                   {f.verificationStatus !== "VERIFIED" && (
                     <button
                       type="button"
+                      disabled={busy}
                       onClick={() =>
                         void adminPatch(
                           { action: "VERIFY_FACILITY", facilityId: f.id, status: "VERIFIED" },
                           `${f.name} verified.`
                         )
                       }
-                      className="rounded bg-emerald-600 px-2 py-1 font-bold text-white hover:bg-emerald-700"
+                      className="rounded-lg bg-emerald-600 px-2.5 py-1 font-semibold text-white hover:bg-emerald-500 disabled:opacity-50"
                     >
                       Approve
                     </button>
@@ -218,13 +227,14 @@ export function AdminPortal() {
                   {f.verificationStatus === "PENDING" && (
                     <button
                       type="button"
+                      disabled={busy}
                       onClick={() =>
                         void adminPatch(
                           { action: "VERIFY_FACILITY", facilityId: f.id, status: "REJECTED" },
                           `${f.name} rejected.`
                         )
                       }
-                      className="rounded bg-rose-100 px-2 py-1 font-bold text-rose-800"
+                      className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 font-semibold text-rose-700 dark:text-rose-300 disabled:opacity-50"
                     >
                       Reject
                     </button>
@@ -237,50 +247,52 @@ export function AdminPortal() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
-            <ShieldAlert className="h-4 w-4 text-rose-600" />
-            Suspicious Activity & Fraud Reports ({data.fraudReports.length})
+        <div className="bc-card p-5">
+          <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2 mb-3">
+            <ShieldAlert className="h-4 w-4 text-rose-500" />
+            Suspicious Activity &amp; Fraud Reports ({data.fraudReports.length})
           </h3>
           {data.fraudReports.length === 0 ? (
-            <p className="text-xs text-slate-500">No suspicious reports filed.</p>
+            <p className="text-xs text-muted-foreground">No suspicious reports filed.</p>
           ) : (
             <div className="space-y-2.5">
               {data.fraudReports.map((fr) => (
                 <div
                   key={fr.id}
-                  className="rounded-xl border border-rose-200 bg-rose-50/40 p-3 text-xs space-y-2"
+                  className="rounded-xl border border-rose-500/30 bg-rose-500/8 p-3 text-xs space-y-2"
                 >
-                  <div className="flex justify-between font-bold">
+                  <div className="flex justify-between font-bold text-foreground">
                     <span>
                       {fr.request.requestCode} ({fr.request.patientName})
                     </span>
-                    <span>{fr.status}</span>
+                    <span className="font-mono">{fr.status}</span>
                   </div>
-                  <p className="text-slate-700">{fr.reason}</p>
+                  <p className="text-muted-foreground">{fr.reason}</p>
                   {fr.status === "OPEN" && (
                     <div className="flex gap-2">
                       <button
                         type="button"
+                        disabled={busy}
                         onClick={() =>
                           void adminPatch(
                             { action: "RESOLVE_FRAUD", reportId: fr.id, status: "RESOLVED" },
                             "Fraud report marked RESOLVED."
                           )
                         }
-                        className="rounded bg-slate-900 px-2.5 py-1 font-bold text-white"
+                        className="rounded-lg bg-indigo-600 px-2.5 py-1 font-semibold text-white hover:bg-indigo-500"
                       >
                         Resolve
                       </button>
                       <button
                         type="button"
+                        disabled={busy}
                         onClick={() =>
                           void adminPatch(
                             { action: "RESOLVE_FRAUD", reportId: fr.id, status: "DISMISSED" },
                             "Fraud report dismissed."
                           )
                         }
-                        className="rounded border border-slate-300 bg-white px-2.5 py-1 font-bold"
+                        className="rounded-lg border border-border bg-surface px-2.5 py-1 font-semibold text-foreground"
                       >
                         Dismiss
                       </button>
@@ -292,25 +304,25 @@ export function AdminPortal() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
-            <Users className="h-4 w-4 text-indigo-600" />
+        <div className="bc-card p-5">
+          <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2 mb-3">
+            <Users className="h-4 w-4 text-indigo-500" />
             User Access Management ({data.users.length})
           </h3>
           <div className="max-h-60 overflow-y-auto space-y-2">
             {data.users.map((u) => (
               <div
                 key={u.id}
-                className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs"
+                className="flex items-center justify-between rounded-xl border border-border bg-surface-muted/40 px-3 py-2 text-xs"
               >
                 <div>
-                  <p className="font-bold text-slate-800">
+                  <p className="font-bold text-foreground">
                     {u.name}{" "}
-                    <span className="rounded bg-white px-1.5 py-0.5 text-[10px] ring-1 ring-slate-200">
+                    <span className="rounded bg-surface px-1.5 py-0.5 font-mono text-[10px] border border-border text-muted-foreground">
                       {u.role}
                     </span>
                   </p>
-                  <p className="text-slate-500">{u.email}</p>
+                  <p className="font-mono text-[11px] text-muted-foreground">{u.email}</p>
                 </div>
                 <button
                   type="button"
@@ -321,8 +333,10 @@ export function AdminPortal() {
                       `User ${u.name} ${!u.isActive ? "enabled" : "disabled"}.`
                     )
                   }
-                  className={`inline-flex items-center gap-1 rounded px-2.5 py-1 font-bold disabled:opacity-50 ${
-                    u.isActive ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-mono font-bold disabled:opacity-50 ${
+                    u.isActive
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                      : "bg-rose-500/15 text-rose-700 dark:text-rose-300"
                   }`}
                 >
                   {u.isActive ? (
@@ -341,21 +355,21 @@ export function AdminPortal() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-        <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
-          <FileSearch className="h-4 w-4 text-slate-700" />
-          Security & Matching Audit Logs
+      <div className="bc-card p-5">
+        <h3 className="font-display text-base font-bold text-foreground flex items-center gap-2 mb-3">
+          <FileSearch className="h-4 w-4 text-indigo-500" />
+          Security &amp; Matching Audit Logs
         </h3>
-        <div className="max-h-64 overflow-y-auto divide-y divide-slate-100 text-xs">
+        <div className="max-h-64 overflow-y-auto divide-y divide-border/70 text-xs">
           {data.auditLogs.map((log) => (
-            <div key={log.id} className="py-2 flex flex-wrap justify-between gap-2">
+            <div key={log.id} className="py-2.5 flex flex-wrap justify-between gap-2">
               <div>
-                <span className="font-mono font-bold text-slate-800">{log.action}</span>{" "}
-                <span className="text-slate-500">
+                <span className="font-mono font-bold text-foreground">{log.action}</span>{" "}
+                <span className="text-muted-foreground">
                   • {log.targetType} • by {log.actor?.name ?? "System"}
                 </span>
               </div>
-              <span className="text-slate-400">
+              <span className="font-mono text-muted-foreground">
                 {new Date(log.createdAt).toLocaleString()}
               </span>
             </div>

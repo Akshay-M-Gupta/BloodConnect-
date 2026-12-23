@@ -53,17 +53,17 @@ export function RadiusRadarMap({
   const displayRings = RADIUS_STAGES_KM.filter((r) => r <= 20);
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-950 p-4 text-white shadow-sm">
-      <div className="mb-2 flex items-start justify-between gap-2">
+    <div className="rounded-2xl border border-slate-800 bg-[#0b1120] p-5 text-slate-50 shadow-sm">
+      <div className="mb-3 flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-rose-400">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-indigo-400">
             Progressive Radius Radar
           </p>
-          <p className="text-sm font-semibold text-slate-100 truncate">
+          <p className="font-display text-sm font-bold text-slate-100 truncate mt-0.5">
             {hospitalName}
           </p>
         </div>
-        <span className="shrink-0 whitespace-nowrap rounded-full bg-rose-500/20 px-2.5 py-1 text-xs font-bold text-rose-300 ring-1 ring-rose-500/40">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-bold text-emerald-300">
           Active: {activeRadiusKm} km
         </span>
       </div>
@@ -71,14 +71,14 @@ export function RadiusRadarMap({
       <div className="flex justify-center">
         <svg
           viewBox={`0 0 ${size} ${size}`}
-          className="w-full max-w-[320px] select-none"
+          className="w-full max-w-[310px] select-none"
           role="img"
           aria-label={`Progressive radius radar centered on ${hospitalName} with active search radius ${activeRadiusKm} km`}
         >
           <defs>
             <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#f43f5e" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#0f172a" stopOpacity="0" />
+              <stop offset="0%" stopColor="#6366f1" stopOpacity="0.24" />
+              <stop offset="100%" stopColor="#0b1120" stopOpacity="0" />
             </radialGradient>
           </defs>
 
@@ -95,15 +95,15 @@ export function RadiusRadarMap({
                   cy={cy}
                   r={r}
                   fill="none"
-                  stroke={isActive ? "#fb7185" : isCovered ? "#38bdf8" : "#334155"}
+                  stroke={isActive ? "#818cf8" : isCovered ? "#38bdf8" : "#1e293b"}
                   strokeWidth={isActive ? 2.2 : 1}
                   strokeDasharray={isActive ? "none" : "4 4"}
-                  opacity={isActive ? 0.95 : 0.55}
+                  opacity={isActive ? 0.95 : 0.7}
                 />
                 <text
                   x={cx + 4}
                   y={cy - r + 10}
-                  fill={isActive ? "#fda4af" : "#94a3b8"}
+                  fill={isActive ? "#a5b4fc" : "#94a3b8"}
                   fontSize="9"
                   fontWeight="600"
                 >
@@ -163,24 +163,24 @@ export function RadiusRadarMap({
             );
           })}
 
-          <circle cx={cx} cy={cy} r={7} fill="#e11d48" stroke="#fff" strokeWidth="2" />
+          <circle cx={cx} cy={cy} r={7} fill="#6366f1" stroke="#fff" strokeWidth="2" />
           <text x={cx} y={cy + 3} textAnchor="middle" fill="#fff" fontSize="9" fontWeight="bold">
             H
           </text>
         </svg>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-300">
-        <span className="inline-flex items-center gap-1">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-600 ring-1 ring-white" /> Hospital
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-[11px] font-mono text-slate-300">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-indigo-500 ring-1 ring-white" /> Hospital
         </span>
-        <span className="inline-flex items-center gap-1">
+        <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" /> Committed
         </span>
-        <span className="inline-flex items-center gap-1">
+        <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-amber-500" /> Notified
         </span>
-        <span className="inline-flex items-center gap-1">
+        <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-sky-400" /> Available
         </span>
       </div>
