@@ -1,5 +1,8 @@
 # BloodConnect
 
+![Status](https://img.shields.io/badge/Status-Source%20Incomplete-blue) ![MERN](https://img.shields.io/badge/Tech-MERN-informational) ![TypeScript](https://img.shields.io/badge/Tech-TypeScript-informational) ![MongoDB](https://img.shields.io/badge/Tech-MongoDB-informational)
+
+[Repository](https://github.com/Akshay-M-Gupta/BloodConnect-) · [Issues](https://github.com/Akshay-M-Gupta/BloodConnect-/issues) · [Developer](https://github.com/Akshay-M-Gupta)
 A MERN-stack blood donation platform project designed to help people connect blood donation needs with potential donors. The repository is configured as a TypeScript-based frontend and backend monorepo with Netlify deployment settings.
 
 **Developer:** [Akshay](https://github.com/Akshay-M-Gupta)
@@ -89,3 +92,21 @@ Once all source directories are restored, configure the required production envi
 ## Author
 
 Akshay Gupta · [GitHub profile](https://github.com/Akshay-M-Gupta)
+
+## Project goals
+
+A blood donation management and donor coordination application concept using the MERN stack. The current repository contains workspace configuration rather than the application implementation.
+
+## Roadmap
+
+- Restore frontend and backend workspace source.
+- Review data handling, authentication, privacy and validation before processing any real donor information.
+- Verify tests and deployment before sharing a demo.
+
+## Security notice
+
+An environment file is tracked in the current repository. Do not commit credentials or private configuration. If any real credentials have been committed, rotate them and remove the sensitive values from repository history. Do not include secrets or donor information in public issues.
+
+## Feedback
+
+[Report an issue or suggest an improvement](https://github.com/Akshay-M-Gupta/BloodConnect-/issues). Describe the affected component or configuration, expected result and relevant reproduction details.
